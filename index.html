@@ -1,0 +1,1625 @@
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --bg: #f1f5f9;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --accent: #22c55e;
+  --accent2: #f97316;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --radius-xl: 22px;
+  --shadow-soft: 0 10px 28px rgba(15,23,42,0.16);
+  --transition: all 0.25s ease;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-main);
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,0.08), transparent),
+    radial-gradient(circle at top right, rgba(236,72,153,0.06), transparent),
+    var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+header {
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(18px);
+  background:
+    linear-gradient(90deg, rgba(37,99,235,0.12), rgba(236,72,153,0.06)),
+    rgba(255,255,255,0.98);
+  border-bottom: 1px solid rgba(148,163,253,0.35);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;                 
+  font-weight: 900;          
+  font-size: 72px;           
+  letter-spacing: 0.03em;    
+  line-height: 1;           
+}
+
+.logo span.icon {
+  width: 48px;              
+  height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;           
+  color: #ffffff;
+}
+
+
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+}
+
+nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+nav button:hover {
+  color: var(--primary);
+  border-color: rgba(37,99,235,0.6);
+  background: rgba(219,234,254,0.9);
+}
+
+/* LAYOUT */
+main {
+  padding: 14px 18px 26px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* HERO */
+.hero {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1.4fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+.hero-title span { color: #2563eb; }
+
+.hero-subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+.hero-tags span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid rgba(37,99,235,0.25);
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: #1d4ed8;
+}
+.hero-tags i {
+  font-size: 10px;
+  color: #2563eb;
+}
+
+.hero-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.hero-label {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,253,0.6);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hero-label i { font-size: 9px; color: #2563eb; }
+
+.hero-note {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.hero-panel {
+  background:
+    radial-gradient(circle at top, rgba(56,189,248,0.18), transparent),
+    #ffffff;
+  border-radius: 20px;
+  padding: 10px 10px 8px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148,163,253,0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-panel h2 {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f2937;
+}
+.hero-panel h2 i { color: #2563eb; }
+
+.bubble {
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: #eff6ff;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 9px;
+  border: 1px solid rgba(148,163,253,0.5);
+  color: #1f2937;
+}
+.bubble i { color: #2563eb; font-size: 11px; }
+
+.hero-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 8px;
+  color: var(--muted);
+}
+.bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.bar-fill {
+  width: 78%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22c55e, #2563eb);
+}
+
+
+.section-title {
+  margin: 22px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #0f172a;
+}
+.section-title i { color: #2563eb; }
+
+/* GRID GENERAL */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+
+#juegos .grid,
+#cuentos .grid,
+#familia .grid {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+
+.card {
+  background: radial-gradient(1200px 200px at -10% -20%, rgba(34,197,94,.08), transparent),
+              radial-gradient(900px 160px at 120% -10%, rgba(37,99,235,.06), transparent),
+              var(--card);
+  border-radius: var(--radius-xl);
+  padding: 10px;
+  border: 1px solid rgba(148,163,253,0.35);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: var(--transition);
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #2563eb;
+  box-shadow: 0 14px 32px rgba(148,163,253,0.35);
+  background: #ffffff;
+}
+
+.card-label {
+  font-size: 8px;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: #111827;
+}
+.card-title i { color: #2563eb; }
+
+.card-text {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.small-link {
+  font-size: 8px;
+  color: #2563eb;
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.small-link i { font-size: 8px; }
+.small-link:hover { text-decoration: underline; }
+
+
+.video-embed {
+  margin-top: 4px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148,163,253,0.5);
+  box-shadow: 0 6px 18px rgba(148,163,253,0.35);
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.video-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+
+.icon-box {
+  width: 80px;
+  height: 60px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.icon-big {
+  width: 100%;
+  height: 160px;
+  border-radius: 12px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  font-size: 48px;
+}
+
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.memory-card {
+  background: #eff6ff;
+  border-radius: 14px;
+  border: 1px solid rgba(148,163,253,0.9);
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #1d4ed8;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+.memory-card span {
+  opacity: 0;
+  transform: scale(0.3);
+  transition: var(--transition);
+}
+.memory-card.flipped,
+.memory-card.matched {
+  background: linear-gradient(135deg, #bfdbfe, #bbf7d0);
+  box-shadow: 0 6px 16px rgba(148,163,253,0.7);
+}
+.memory-card.flipped span,
+.memory-card.matched span {
+  opacity: 1;
+  transform: scale(1);
+}
+.memory-status {
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+
+.drag-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 6px;
+  margin-top: 4px;
+  align-items: flex-start;
+}
+.drag-items,
+.drop-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 9px;
+}
+.drag-item {
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #dbeafe;
+  border: 1px solid #2563eb;
+  color: #1d4ed8;
+  cursor: grab;
+}
+.drop-zone {
+  flex: 1 1 70px;
+  min-height: 60px;
+  padding: 3px 5px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148,163,253,0.9);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  background: #f8fafc;
+}
+.drop-zone.correct {
+  border-style: solid;
+  border-color: #22c55e;
+  color: #15803d;
+  box-shadow: 0 3px 10px rgba(22,163,74,0.35);
+  background: #dcfce7;
+}
+.drop-zone i { color: #2563eb; font-size: 16px; }
+.drag-status {
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+
+.sequence-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(26px, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+}
+.sequence-cell {
+  height: 26px;
+  border-radius: 8px;
+  background: #e5e7eb;
+  border: 1px solid #cbd5f5;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sequence-cell.highlight {
+  background: #2563eb;
+  box-shadow: 0 0 14px rgba(37,99,235,0.8);
+}
+.sequence-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.mini-btn {
+  padding: 8px 10px;
+  font-size: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,253,0.9);
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.mini-btn:hover {
+  color: #ffffff;
+  border-color: #2563eb;
+  background: #2563eb;
+}
+.mini-status {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+
+.choice-instruction {
+  font-size: 9px;
+  color: #2563eb;
+  margin-top: 4px;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(40px, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+}
+.choice-card {
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid rgba(148,163,253,0.8);
+  font-size: 8px;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.choice-card.correct {
+  border-color: #22c55e;
+  color: #15803d;
+  background: #dcfce7;
+}
+.choice-card.wrong {
+  border-color: #f97316;
+  color: #f97316;
+  background: #fff7ed;
+}
+
+
+.abc-wrapper {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.abc-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(18px, 1fr));
+  gap: 4px;
+}
+.abc-letter {
+  padding: 8px 0;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+  font-size: 12px;
+  color: #2563eb;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.abc-letter.active {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37,99,235,0.55);
+  font-weight: 700;
+}
+.abc-panel {
+  padding: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(148,163,253,0.7);
+  font-size: 10px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.abc-panel-title {
+  font-size: 10px;
+  color: #2563eb;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.abc-word {
+  font-size: 9px;
+  color: #111827;
+  font-weight: 600;
+}
+.abc-idea {
+  font-size: 8px;
+}
+.abc-sign {
+  margin-top: 4px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,253,0.7);
+  background: #eff6ff;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.abc-sign-placeholder {
+  font-size: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+.story-thumb-image {
+  margin-top: 4px;
+  border-radius: 12px;
+  height: 120px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  font-size: 10px;
+  color: var(--muted);
+  background: #eff6ff;
+  border: 1px solid rgba(148,163,253,0.7);
+}
+.story-thumb-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+
+.story-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.story-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+  max-width: 640px;
+  width: 94%;
+  box-shadow: 0 20px 40px rgba(15,23,42,0.35);
+  border: 1px solid rgba(148,163,253,0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 9px;
+}
+.story-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.story-modal-header h3 {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #111827;
+}
+.story-modal-header h3 i { color: #2563eb; }
+.story-modal-header button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+.story-modal-header button:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+.story-image-box {
+  border-radius: 14px;
+  height: 160px;
+  border: 1px solid rgba(148,163,253,0.7);
+  box-shadow: 0 10px 26px rgba(148,163,253,0.35);
+  padding: 4px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.story-main-text {
+  font-size: 10px;
+  color: #111827;
+  font-weight: 500;
+}
+.story-support-text {
+  font-size: 9px;
+  color: var(--muted);
+}
+.story-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: var(--muted);
+}
+.story-buttons {
+  display: flex;
+  gap: 4px;
+}
+.story-btn {
+  padding: 8px 10px;
+  font-size: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,253,0.9);
+  background: #eff6ff;
+  color: #2563eb;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition);
+}
+.story-btn i { font-size: 8px; }
+.story-btn:hover {
+  color: #ffffff;
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+
+.sign-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+.sign-choice-card {
+  padding: 6px 4px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(148,163,253,0.9);
+  font-size: 9px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: var(--transition);
+  align-items: center;
+  box-shadow: 0 6px 16px rgba(148,163,253,0.35);
+}
+.sign-choice-card-icon {
+  width: 100%;
+  height: 100px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  font-size: 32px;
+}
+.sign-choice-card-label {
+  font-size: 9px;
+  color: #111827;
+  font-weight: 500;
+  text-align: center;
+}
+.sign-choice-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+  transform: translateY(-2px);
+}
+.sign-choice-card.correct {
+  border-color: #22c55e;
+  color: #15803d;
+  box-shadow: 0 8px 22px rgba(22,163,74,0.55);
+  background: #dcfce7;
+}
+.sign-choice-card.wrong {
+  border-color: #f97316;
+  color: #f97316;
+  background: #fff7ed;
+}
+
+
+.fast-comm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(70px, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+.fast-comm-btn {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,253,0.9);
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(148,163,253,0.3);
+}
+.fast-comm-btn i {
+  font-size: 12px;
+  color: #2563eb;
+}
+.fast-comm-btn.active,
+.fast-comm-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.5);
+  border-color: transparent;
+}
+.fast-comm-output {
+  margin-top: 4px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148,163,253,0.9);
+  font-size: 8px;
+  color: #2563eb;
+  min-height: 20px;
+  background: #eff6ff;
+}
+
+
+footer {
+  padding: 10px 18px 12px;
+  font-size: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+:focus-visible{
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+
+@media (max-width: 720px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .drag-container {
+    grid-template-columns: 1fr;
+  }
+  .abc-grid {
+    grid-template-columns: repeat(9, minmax(18px, 1fr));
+  }
+  .story-image-box {
+    height: 140px;
+  }
+  .sign-choice-grid{ grid-template-columns: 1fr 1fr; }
+  .abc-sign{ min-height: 140px; }
+}
+</style>
+
+<header>
+  <div class="logo">
+    <span class="icon"><i class="fas fa-hands" aria-hidden="true"></i></span>
+    <span>Incluseñas</span>
+  </div>
+  <nav>
+    <button type="button" data-target="#videos">Videos en Señas</button>
+    <button type="button" data-target="#juegos">Juegos</button>
+    <button type="button" data-target="#cuentos">Cuentos</button>
+    <button type="button" data-target="#familia">Familia y Docentes</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1 class="hero-title">
+        Plataforma inclusiva para <span>niños sordos</span> con lenguaje visual, juegos y cuentos.
+      </h1>
+      <p class="hero-subtitle">
+        Diseñada para funcionar embebida en Google Sites. Todo se navega en esta misma página.
+      </p>
+      <div class="hero-tags">
+        <span><i class="fas fa-sign-language" aria-hidden="true"></i> Lengua de señas</span>
+        <span><i class="fas fa-gamepad" aria-hidden="true"></i> Juegos interactivos</span>
+        <span><i class="fas fa-book-open" aria-hidden="true"></i> Cuentos visuales</span>
+        <span><i class="fas fa-users" aria-hidden="true"></i> Apoyo familia-docentes</span>
+      </div>
+      <div class="hero-labels">
+        <div class="hero-label"><i class="fas fa-video" aria-hidden="true"></i> Sección de videos más abajo</div>
+        <div class="hero-label"><i class="fas fa-puzzle-piece" aria-hidden="true"></i> Juegos dentro de la página</div>
+        <div class="hero-label"><i class="fas fa-book" aria-hidden="true"></i> Cuentos con imágenes simbólicas</div>
+      </div>
+      <p class="hero-note">El menú superior solo hace scroll interno, sin abrir nuevas pestañas.</p>
+    </div>
+    <aside class="hero-panel">
+      <h2><i class="fas fa-route" aria-hidden="true"></i> Ruta visual sugerida</h2>
+      <div class="bubble"><i class="fas fa-video" aria-hidden="true"></i><div><strong>Video en señas</strong><div>Presenta el contenido con lengua de señas.</div></div></div>
+      <div class="bubble"><i class="fas fa-gamepad" aria-hidden="true"></i><div><strong>Juego visual</strong><div>El niño reconoce, señala y elige imágenes.</div></div></div>
+      <div class="bubble"><i class="fas fa-book-open" aria-hidden="true"></i><div><strong>Cuento ilustrado</strong><div>Refuerza la comprensión en contexto.</div></div></div>
+      <div class="hero-progress"><span>Secuencia</span><div class="bar"><div class="bar-fill"></div></div><span>3 pasos</span></div>
+    </aside>
+  </section>
+
+
+  <section id="videos">
+    <h2 class="section-title"><i class="fas fa-video" aria-hidden="true"></i> Videos en lengua de señas</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-label">Símbolos patrios</div>
+        <div class="card-title"><i class="fas fa-flag" aria-hidden="true"></i> Símbolos de Colombia en LSC</div>
+        <p class="card-text">Video explicativo en lengua de señas.</p>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/xSW4AKUKHOA"
+            title="Símbolos de Colombia en LSC"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-label">Cuento</div>
+        <div class="card-title"><i class="fas fa-book-reader" aria-hidden="true"></i> Cuento en LSC</div>
+        <p class="card-text">Puedes reemplazar este ID por un video específico del canal institucional.</p>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/p762Op3bJXg"
+            title="Cuento en LSC"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-label">Cultural</div>
+        <div class="card-title"><i class="fas fa-people-group" aria-hidden="true"></i> Mensaje en LSC</div>
+        <p class="card-text">Uso real de la lengua de señas en contexto escolar.</p>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/U6aeqjdlugI"
+            title="Actividad en LSC"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </article>
+    </div>
+  </section>
+
+ 
+  <section id="juegos">
+    <h2 class="section-title"><i class="fas fa-puzzle-piece" aria-hidden="true"></i> Juegos visuales interactivos</h2>
+    <div class="grid">
+ 
+      <article class="card">
+        <div class="card-title"><i class="fas fa-th-large" aria-hidden="true"></i> Juego 1: Memoria visual</div>
+        <p class="card-text">Haz clic en dos tarjetas para encontrar las parejas.</p>
+        <div id="memory-grid" class="memory-grid"></div>
+        <div id="memory-status" class="memory-status" aria-live="polite">Selecciona dos tarjetas para comenzar.</div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-title"><i class="fas fa-arrows-alt" aria-hidden="true"></i> Juego 2: Relacionar palabra e icono</div>
+        <p class="card-text">Arrastra cada palabra hacia la opción correcta.</p>
+        <div class="drag-container">
+          <div class="drag-items">
+            <div class="drag-item" draggable="true" data-target="feliz">feliz</div>
+            <div class="drag-item" draggable="true" data-target="triste">triste</div>
+            <div class="drag-item" draggable="true" data-target="comer">comer</div>
+            <div class="drag-item" draggable="true" data-target="dormir">dormir</div>
+          </div>
+          <div class="drop-zones">
+            <div class="drop-zone" data-id="feliz">
+              <div class="icon-box"><i class="fas fa-smile"></i></div>
+              <span>Gesto contento</span>
+            </div>
+            <div class="drop-zone" data-id="triste">
+              <div class="icon-box"><i class="fas fa-face-frown"></i></div>
+              <span>Gesto triste</span>
+            </div>
+            <div class="drop-zone" data-id="comer">
+              <div class="icon-box"><i class="fas fa-utensils"></i></div>
+              <span>Momento de comer</span>
+            </div>
+            <div class="drop-zone" data-id="dormir">
+              <div class="icon-box"><i class="fas fa-bed"></i></div>
+              <span>Momento de dormir</span>
+            </div>
+          </div>
+        </div>
+        <div id="drag-status" class="drag-status" aria-live="polite">Arrastra cada palabra hacia la opción correcta.</div>
+      </article>
+
+   
+      <article class="card">
+        <div class="card-title"><i class="fas fa-braille" aria-hidden="true"></i> Juego 3: Secuencia visual</div>
+        <p class="card-text">Observa la secuencia de cuadros iluminados y repítela.</p>
+        <div id="sequence-grid" class="sequence-grid">
+          <div class="sequence-cell" data-id="0"></div>
+          <div class="sequence-cell" data-id="1"></div>
+          <div class="sequence-cell" data-id="2"></div>
+          <div class="sequence-cell" data-id="3"></div>
+          <div class="sequence-cell" data-id="4"></div>
+          <div class="sequence-cell" data-id="5"></div>
+          <div class="sequence-cell" data-id="6"></div>
+          <div class="sequence-cell" data-id="7"></div>
+        </div>
+        <div class="sequence-actions">
+          <button id="sequence-start" class="mini-btn" type="button" aria-label="Iniciar secuencia">Iniciar secuencia</button>
+          <span id="sequence-status" class="mini-status" aria-live="polite">Pulsa "Iniciar secuencia" para comenzar.</span>
+        </div>
+      </article>
+
+   
+      <article class="card">
+        <div class="card-title"><i class="fas fa-check-circle" aria-hidden="true"></i> Juego 4: Elige la opción correcta</div>
+        <p class="card-text">Haz clic en la opción correcta según la instrucción.</p>
+        <div id="choice-instruction" class="choice-instruction">Pulsa "Nueva pregunta" para comenzar.</div>
+        <div class="choice-grid">
+          <div class="choice-card" data-key="feliz">Cara feliz</div>
+          <div class="choice-card" data-key="triste">Cara triste</div>
+          <div class="choice-card" data-key="comer">Momento de comer</div>
+        </div>
+        <div class="sequence-actions">
+          <button id="choice-new" class="mini-btn" type="button">Nueva pregunta</button>
+          <span id="choice-status" class="mini-status" aria-live="polite">Selecciona la respuesta cuando aparezca la instrucción.</span>
+        </div>
+      </article>
+
+   
+      <article class="card">
+        <div class="card-title"><i class="fas fa-font" aria-hidden="true"></i> Juego 5: ABC diario en lengua de señas</div>
+        <p class="card-text">Haz clic en una letra para ver una idea y un ícono relacionados.</p>
+        <div class="abc-wrapper">
+          <div id="abc-grid" class="abc-grid"></div>
+          <div id="abc-panel" class="abc-panel">
+            <div class="abc-panel-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> ABC del día: selecciona una letra.</div>
+            <div class="abc-word" id="abc-word"></div>
+            <div class="abc-idea" id="abc-idea">Aquí aparecerá la orientación pedagógica asociada.</div>
+            <div class="abc-sign" id="abc-sign">
+              <div class="abc-sign-placeholder">Elige una letra para mostrar un ícono relacionado con lengua de señas o inclusión.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-title"><i class="fas fa-hand-paper" aria-hidden="true"></i> Juego 6: Selecciona la seña correcta</div>
+        <p class="card-text">El docente hace una seña. El estudiante elige el ícono que mejor la representa.</p>
+        <div id="sign-instruction" class="choice-instruction">Pulsa "Nueva seña" para iniciar.</div>
+        <div id="sign-choice-grid" class="sign-choice-grid"></div>
+        <div class="sequence-actions">
+          <button id="sign-new" class="mini-btn" type="button">Nueva seña</button>
+          <span id="sign-status" class="mini-status" aria-live="polite">Observa la seña del docente y luego elige.</span>
+        </div>
+      </article>
+
+  
+      <article class="card">
+        <div class="card-title"><i class="fas fa-comments" aria-hidden="true"></i> Juego 7: Panel de comunicación rápida</div>
+        <p class="card-text">Para que el estudiante indique necesidades básicas con un clic.</p>
+        <div class="fast-comm-grid">
+          <button class="fast-comm-btn" data-msg="SÍ"><i class="fas fa-check" aria-hidden="true"></i><span>Sí</span></button>
+          <button class="fast-comm-btn" data-msg="NO"><i class="fas fa-xmark" aria-hidden="true"></i><span>No</span></button>
+          <button class="fast-comm-btn" data-msg="REPITE, POR FAVOR"><i class="fas fa-redo" aria-hidden="true"></i><span>Repetir</span></button>
+          <button class="fast-comm-btn" data-msg="MÁS DESPACIO"><i class="fas fa-hourglass-half" aria-hidden="true"></i><span>Más despacio</span></button>
+          <button class="fast-comm-btn" data-msg="BAÑO"><i class="fas fa-restroom" aria-hidden="true"></i><span>Baño</span></button>
+          <button class="fast-comm-btn" data-msg="DESCANSO / CANSADO"><i class="fas fa-bed" aria-hidden="true"></i><span>Descanso</span></button>
+        </div>
+        <div id="fast-comm-output" class="fast-comm-output" aria-live="polite">Selecciona un botón para mostrar el mensaje visual.</div>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="cuentos">
+    <h2 class="section-title"><i class="fas fa-book-open" aria-hidden="true"></i> Cuentos ilustrados con íconos</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-title"><i class="fas fa-school" aria-hidden="true"></i> Mi día en la escuela</div>
+        <p class="card-text">Niño sordo y docente usando lengua de señas en la escuela.</p>
+        <div class="story-thumb-image">
+          <div class="icon-box"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div>
+          <div class="story-thumb-text">
+            <div>Escenas: llegada, clase, recreo.</div>
+            <div>Siempre con apoyo en señas.</div>
+          </div>
+        </div>
+        <button class="small-link" data-story="escuela" data-story-title="Mi día en la escuela"><i class="fas fa-book" aria-hidden="true"></i> Abrir cuento</button>
+      </article>
+
+      <article class="card">
+        <div class="card-title"><i class="fas fa-people-arrows" aria-hidden="true"></i> Amigos que se comunican en señas</div>
+        <p class="card-text">Amigos sordos y oyentes usando señas para jugar.</p>
+        <div class="story-thumb-image">
+          <div class="icon-box"><i class="fas fa-children" aria-hidden="true"></i></div>
+          <div class="story-thumb-text">
+            <div>Se muestran manos, miradas y respeto.</div>
+            <div>Ideal para trabajar inclusión.</div>
+          </div>
+        </div>
+        <button class="small-link" data-story="amigos" data-story-title="Amigos que se comunican en señas"><i class="fas fa-book" aria-hidden="true"></i> Abrir cuento</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Mundo Visual · Versión embebida para Google Sites (solo íconos, sin imágenes externas).
+</footer>
+
+
+<div class="story-modal-backdrop" id="story-modal-backdrop">
+  <div class="story-modal">
+    <div class="story-modal-header">
+      <h3><i class="fas fa-book-open" aria-hidden="true"></i> <span id="story-modal-title-text"></span></h3>
+      <button id="story-modal-close" aria-label="Cerrar"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <div id="story-slide-container" class="story-slide"></div>
+    <div class="story-controls">
+      <div>Paso <span id="story-step-current">1</span> de <span id="story-step-total">1</span></div>
+      <div class="story-buttons">
+        <button class="story-btn" id="story-prev"><i class="fas fa-arrow-left" aria-hidden="true"></i> Anterior</button>
+        <button class="story-btn" id="story-next">Siguiente <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+window.ABC_IMAGES = {
+  A:{palabra:"Amigo",    idea:"Invitar a otros a aprender señas.",             icon:"fa-people-arrows"},
+  B:{palabra:"Baño",     idea:"Seña fija para pedir ir al baño.",              icon:"fa-restroom"},
+  C:{palabra:"Casa",     idea:"Asociar hogar y seguridad.",                    icon:"fa-house"},
+  D:{palabra:"Docente",  idea:"Docente firma y mira al estudiante.",           icon:"fa-chalkboard-teacher"},
+  E:{palabra:"Escuela",  idea:"Aula inclusiva con señas.",                     icon:"fa-school"},
+  F:{palabra:"Familia",  idea:"Familia practicando señas.",                    icon:"fa-people-roof"},
+  G:{palabra:"Gesto",    idea:"Del gesto a la seña con significado.",          icon:"fa-hand"},
+  H:{palabra:"Hermano",  idea:"Hermanos se comunican en señas.",               icon:"fa-children"},
+  I:{palabra:"Idioma",   idea:"La LSC es un idioma completo.",                 icon:"fa-sign-language"},
+  J:{palabra:"Juego",    idea:"Aprender señas jugando.",                       icon:"fa-gamepad"},
+  K:{palabra:"Kilo",     idea:"Medidas con apoyo visual.",                     icon:"fa-scale-balanced"},
+  L:{palabra:"Libro",    idea:"Leer cuentos apoyados en señas.",              icon:"fa-book-open"},
+  M:{palabra:"Mano",     idea:"Las manos son la herramienta.",                 icon:"fa-hand-paper"},
+  N:{palabra:"Niño",     idea:"El niño sordo es protagonista.",                icon:"fa-child"},
+  O:{palabra:"Oreja",    idea:"Diversidad auditiva con respeto.",              icon:"fa-ear-listen"},
+  P:{palabra:"Patio",    idea:"Recreo inclusivo con señas.",                   icon:"fa-volleyball"},
+  Q:{palabra:"Quién",    idea:"Hacer preguntas en señas.",                     icon:"fa-question"},
+  R:{palabra:"Respetar", idea:"Respeto a la cultura sorda.",                   icon:"fa-handshake-angle"},
+  S:{palabra:"Señas",    idea:"Repetir señas clave diariamente.",              icon:"fa-sign-language"},
+  T:{palabra:"Tarea",    idea:"Acordar seña para tarea.",                      icon:"fa-pencil"},
+  U:{palabra:"Uniforme", idea:"Nombrar prendas con señas.",                    icon:"fa-shirt"},
+  V:{palabra:"Ver",      idea:"Mirar manos y rostro al comunicarse.",          icon:"fa-eye"},
+  W:{palabra:"Web",      idea:"Usar recursos accesibles en línea.",            icon:"fa-globe"},
+  X:{palabra:"Xilófono", idea:"Explorar vibraciones y ritmo.",                 icon:"fa-music"},
+  Y:{palabra:"Yoyo",     idea:"Juego para coordinación.",                      icon:"fa-yin-yang"},
+  Z:{palabra:"Zapato",   idea:"Autonomía con apoyo visual.",                   icon:"fa-shoe-prints"}
+};
+</script>
+
+<script>
+
+(function() {
+  function scrollToTarget(selector) {
+    var target = document.querySelector(selector);
+    if (!target) return;
+    var header = document.querySelector('header');
+    var offset = header ? header.offsetHeight + 6 : 6;
+    var top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-target]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var sel = btn.getAttribute('data-target');
+      if (sel) scrollToTarget(sel);
+    });
+  });
+})();
+
+
+(function() {
+  var icons = ["A","A","B","B","C","C","D","D"];
+  var grid = document.getElementById("memory-grid");
+  var status = document.getElementById("memory-status");
+  if (!grid) return;
+  var shuffled = icons.map(function(v){return {v:v, s:Math.random()};})
+                      .sort(function(a,b){return a.s-b.s;})
+                      .map(function(o){return o.v;});
+  shuffled.forEach(function(value, index) {
+    var card = document.createElement("div");
+    card.className = "memory-card";
+    card.dataset.index = index;
+    card.dataset.value = value;
+    var span = document.createElement("span");
+    span.textContent = value;
+    card.appendChild(span);
+    card.addEventListener("click", function(){ flipCard(card); });
+    grid.appendChild(card);
+  });
+  var first = null, second = null, lock = false, matches = 0;
+  function flipCard(card) {
+    if (lock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+    card.classList.add("flipped");
+    if (!first) {
+      first = card;
+      status.textContent = "Selecciona otra tarjeta.";
+    } else if (!second) {
+      second = card;
+      checkMatch();
+    }
+  }
+  function checkMatch() {
+    if (!first || !second) return;
+    lock = true;
+    if (first.dataset.value === second.dataset.value) {
+      first.classList.add("matched");
+      second.classList.add("matched");
+      matches++;
+      status.textContent = "Correcto. Continúa.";
+      resetTurn();
+      if (matches === icons.length / 2) {
+        status.textContent = "Has completado el juego de memoria.";
+      }
+    } else {
+      status.textContent = "No coincide. Intenta de nuevo.";
+      setTimeout(function() {
+        first.classList.remove("flipped");
+        second.classList.remove("flipped");
+        resetTurn();
+      }, 650);
+    }
+  }
+  function resetTurn() { first = null; second = null; lock = false; }
+})();
+
+
+(function() {
+  var dragItems = document.querySelectorAll(".drag-item");
+  var dropZones = document.querySelectorAll(".drop-zone");
+  var status = document.getElementById("drag-status");
+  if (!dragItems.length) return;
+  var correctCount = 0;
+  dragItems.forEach(function(item) {
+    item.addEventListener("dragstart", function(e) {
+      e.dataTransfer.setData("text/plain", item.dataset.target);
+    });
+  });
+  dropZones.forEach(function(zone) {
+    zone.addEventListener("dragover", function(e){ e.preventDefault(); });
+    zone.addEventListener("drop", function(e) {
+      e.preventDefault();
+      var expected = zone.dataset.id;
+      var received = e.dataTransfer.getData("text/plain");
+      var dragged = document.querySelector('.drag-item[data-target="' + received + '"]');
+      if (!dragged) return;
+      if (received === expected && !zone.classList.contains("correct")) {
+        zone.classList.add("correct");
+        zone.appendChild(dragged);
+        dragged.draggable = false;
+        dragged.style.cursor = "default";
+        correctCount++;
+        status.textContent = "Muy bien. Continúa.";
+        if (correctCount === dropZones.length) {
+          status.textContent = "Todas las asociaciones son correctas.";
+        }
+      } else if (received !== expected) {
+        status.textContent = "No es la opción correcta.";
+      }
+    });
+  });
+})();
+
+
+(function() {
+  var grid = document.getElementById("sequence-grid");
+  var startBtn = document.getElementById("sequence-start");
+  var status = document.getElementById("sequence-status");
+  if (!grid || !startBtn) return;
+
+  var cells = Array.prototype.slice.call(grid.querySelectorAll(".sequence-cell"));
+  var sequence = [];
+  var playerIndex = 0;
+  var acceptingInput = false;
+
+  function randomCell() {
+    return Math.floor(Math.random() * cells.length);
+  }
+
+  function showSequence() {
+    acceptingInput = false;
+    var i = 0;
+    status.textContent = "Observa la secuencia.";
+    function step() {
+      cells.forEach(function(c){ c.classList.remove("highlight"); });
+      if (i >= sequence.length) {
+        acceptingInput = true;
+        status.textContent = "Repite la secuencia haciendo clic.";
+        return;
+      }
+      var id = sequence[i];
+      var cell = cells.find(function(c){ return c.dataset.id == id; });
+      if (cell) {
+        cell.classList.add("highlight");
+        setTimeout(function() {
+          cell.classList.remove("highlight");
+          i++;
+          setTimeout(step, 160);
+        }, 260);
+      }
+    }
+    setTimeout(step, 200);
+  }
+
+  function nextLevel() {
+    sequence.push(randomCell());
+    playerIndex = 0;
+    showSequence();
+  }
+
+  cells.forEach(function(cell) {
+    cell.addEventListener("click", function() {
+      if (!acceptingInput || !sequence.length) return;
+      var expected = sequence[playerIndex];
+      var chosen = parseInt(cell.dataset.id, 10);
+      if (chosen === expected) {
+        cell.classList.add("highlight");
+        setTimeout(function(){ cell.classList.remove("highlight"); }, 120);
+        playerIndex++;
+        if (playerIndex === sequence.length) {
+          status.textContent = "Muy bien. Nueva secuencia un poco más larga.";
+          setTimeout(nextLevel, 500);
+        }
+      } else {
+        status.textContent = "Secuencia incorrecta. Pulsa 'Iniciar secuencia' para repetir.";
+        acceptingInput = false;
+        sequence = [];
+      }
+    });
+  });
+
+  startBtn.addEventListener("click", function() {
+    sequence = [];
+    status.textContent = "Iniciando...";
+    nextLevel();
+  });
+})();
+
+
+(function() {
+  var instructionEl = document.getElementById("choice-instruction");
+  var statusEl = document.getElementById("choice-status");
+  var newBtn = document.getElementById("choice-new");
+  var cards = document.querySelectorAll(".choice-card");
+  if (!instructionEl || !statusEl || !newBtn || !cards.length) return;
+
+  var preguntas = [
+    { texto: "Haz clic en: cara feliz", correcta: "feliz" },
+    { texto: "Haz clic en: cara triste", correcta: "triste" },
+    { texto: "Haz clic en: momento de comer", correcta: "comer" }
+  ];
+  var actual = null;
+
+  function nuevaPregunta() {
+    cards.forEach(function(c){ c.classList.remove("correct","wrong"); });
+    actual = preguntas[Math.floor(Math.random() * preguntas.length)];
+    instructionEl.textContent = actual.texto;
+    statusEl.textContent = "Selecciona la opción correcta.";
+  }
+
+  cards.forEach(function(card) {
+    card.addEventListener("click", function() {
+      if (!actual) return;
+      var key = card.getAttribute("data-key");
+      cards.forEach(function(c){ c.classList.remove("correct","wrong"); });
+      if (key === actual.correcta) {
+        card.classList.add("correct");
+        statusEl.textContent = "Correcto.";
+      } else {
+        card.classList.add("wrong");
+        statusEl.textContent = "No es correcto. Intenta de nuevo.";
+      }
+    });
+  });
+
+  newBtn.addEventListener("click", nuevaPregunta);
+})();
+
+(function() {
+  var abcGrid = document.getElementById("abc-grid");
+  var wordEl = document.getElementById("abc-word");
+  var ideaEl = document.getElementById("abc-idea");
+  var signEl = document.getElementById("abc-sign");
+  if (!abcGrid || !wordEl || !ideaEl || !signEl) return;
+
+  var data = window.ABC_IMAGES || {};
+
+  Object.keys(data).forEach(function(letter) {
+    var btn = document.createElement("div");
+    btn.className = "abc-letter";
+    btn.textContent = letter;
+    btn.dataset.letter = letter;
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".abc-letter").forEach(function(l){
+        l.classList.remove("active");
+      });
+      btn.classList.add("active");
+      var info = data[letter];
+      wordEl.textContent = letter + " de " + info.palabra;
+      ideaEl.textContent = info.idea;
+      var iconClass = info.icon || "fa-hand-paper";
+      signEl.innerHTML =
+        '<div class="icon-big"><i class="fas ' + iconClass + '" aria-hidden="true"></i></div>';
+    });
+    abcGrid.appendChild(btn);
+  });
+})();
+
+
+(function() {
+  var grid = document.getElementById("sign-choice-grid");
+  var instruction = document.getElementById("sign-instruction");
+  var status = document.getElementById("sign-status");
+  var btnNew = document.getElementById("sign-new");
+  if (!grid || !instruction || !status || !btnNew) return;
+
+  var preguntas = [
+    {
+      texto: "Docente hace seña de HOLA. Seleccionen el ícono que representa un saludo en lengua de señas.",
+      correcta: "hola",
+      opciones: [
+        { key: "hola",  txt: "Saludo en señas",      icon: "fa-hands" },
+        { key: "otra1", txt: "Gesto diferente",      icon: "fa-hand" },
+        { key: "otra2", txt: "Otro gesto",           icon: "fa-hand-back-fist" }
+      ]
+    },
+    {
+      texto: "Docente hace seña de GRACIAS. Seleccionen el ícono de agradecimiento en señas.",
+      correcta: "gracias",
+      opciones: [
+        { key: "gracias", txt: "Gracias en señas",   icon: "fa-hand-holding-heart" },
+        { key: "otra3",   txt: "Otro gesto",         icon: "fa-hand" },
+        { key: "otra4",   txt: "Otro gesto",         icon: "fa-hand-point-right" }
+      ]
+    },
+    {
+      texto: "Docente hace seña de SÍ. Seleccionen el ícono con gesto afirmativo.",
+      correcta: "si",
+      opciones: [
+        { key: "si",   txt: "Sí en señas",           icon: "fa-thumbs-up" },
+        { key: "no",   txt: "No / gesto distinto",   icon: "fa-thumbs-down" },
+        { key: "otra5",txt: "Otro gesto",           icon: "fa-hand" }
+      ]
+    }
+  ];
+
+  var actual = null;
+
+  function nuevaSeña() {
+    grid.innerHTML = "";
+    actual = preguntas[Math.floor(Math.random() * preguntas.length)];
+    instruction.textContent = actual.texto;
+    status.textContent = "Observa la seña del docente y luego elige.";
+    actual.opciones.forEach(function(op) {
+      var card = document.createElement("div");
+      card.className = "sign-choice-card";
+      card.dataset.key = op.key;
+      card.innerHTML =
+        '<div class="sign-choice-card-icon"><i class="fas ' + op.icon + '" aria-hidden="true"></i></div>' +
+        '<div class="sign-choice-card-label">' + op.txt + '</div>';
+      card.addEventListener("click", function() {
+        document.querySelectorAll(".sign-choice-card").forEach(function(c){
+          c.classList.remove("correct","wrong");
+        });
+        if (op.key === actual.correcta) {
+          card.classList.add("correct");
+          status.textContent = "Correcto. Repitan juntos la seña correcta.";
+        } else {
+          card.classList.add("wrong");
+          status.textContent = "No corresponde. Vuelvan a mirar la seña.";
+        }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  btnNew.addEventListener("click", nuevaSeña);
+})();
+
+
+(function() {
+  var buttons = document.querySelectorAll(".fast-comm-btn");
+  var output = document.getElementById("fast-comm-output");
+  if (!buttons.length || !output) return;
+  buttons.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      buttons.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var msg = btn.getAttribute("data-msg");
+      output.textContent = "Mensaje del estudiante: " + msg;
+    });
+  });
+})();
+
+
+(function() {
+  var stories = {
+    escuela: [
+      {
+        icon: "fa-school",
+        main: "El estudiante sordo llega a la escuela y saluda en lengua de señas.",
+        support: "La docente y compañeros devuelven el saludo mirando sus manos y rostro."
+      },
+      {
+        icon: "fa-chalkboard-teacher",
+        main: "En el aula, se ubica donde puede ver claramente a quien firma.",
+        support: "Se organiza el espacio para favorecer la lectura visual."
+      },
+      {
+        icon: "fa-children",
+        main: "En el recreo, sus amigos usan señas básicas para invitarlo a jugar.",
+        support: "La comunicación visual evita que se sienta aislado."
+      }
+    ],
+    amigos: [
+      {
+        icon: "fa-user-plus",
+        main: "Llega un compañero sordo al curso.",
+        support: "La maestra explica que aprender señas ayuda a incluirlo."
+      },
+      {
+        icon: "fa-hands",
+        main: "Practican juntos HOLA y GRACIAS en lengua de señas.",
+        support: "Repetir la seña fortalece la amistad y el respeto."
+      },
+      {
+        icon: "fa-people-group",
+        main: "En el patio, juegan usando señas y gestos claros.",
+        support: "Todos participan y se entienden mejor."
+      }
+    ]
+  };
+
+  var backdrop = document.getElementById("story-modal-backdrop");
+  if (!backdrop) return;
+  var modalTitle = document.getElementById("story-modal-title-text");
+  var slideContainer = document.getElementById("story-slide-container");
+  var stepCurrent = document.getElementById("story-step-current");
+  var stepTotal = document.getElementById("story-step-total");
+  var btnPrev = document.getElementById("story-prev");
+  var btnNext = document.getElementById("story-next");
+  var btnClose = document.getElementById("story-modal-close");
+  var currentStory = null;
+  var currentIndex = 0;
+
+  function renderSlide() {
+    if (!currentStory) return;
+    var step = currentStory[currentIndex];
+    stepCurrent.textContent = currentIndex + 1;
+    stepTotal.textContent = currentStory.length;
+    var iconClass = step.icon || "fa-book-open";
+    slideContainer.innerHTML =
+      '<div class="story-image-box">' +
+        '<i class="fas ' + iconClass + '" aria-hidden="true" style="font-size:48px;color:#2563eb;"></i>' +
+      '</div>' +
+      '<div class="story-main-text">' + step.main + '</div>' +
+      '<div class="story-support-text">' + step.support + '</div>' +
+      '<div class="story-support-text">Acompaña cada escena con señas reales del docente o de los videos.</div>';
+  }
+
+  function openStory(key, title) {
+    var data = stories[key];
+    if (!data) return;
+    currentStory = data;
+    currentIndex = 0;
+    modalTitle.textContent = title;
+    renderSlide();
+    backdrop.style.display = "flex";
+  }
+
+  function closeStory() {
+    backdrop.style.display = "none";
+    currentStory = null;
+    currentIndex = 0;
+  }
+
+  btnPrev.addEventListener("click", function() {
+    if (!currentStory) return;
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderSlide();
+    }
+  });
+
+  btnNext.addEventListener("click", function() {
+    if (!currentStory) return;
+    if (currentIndex < currentStory.length - 1) {
+      currentIndex++;
+      renderSlide();
+    }
+  });
+
+  btnClose.addEventListener("click", closeStory);
+  backdrop.addEventListener("click", function(e) {
+    if (e.target === backdrop) closeStory();
+  });
+
+  document.querySelectorAll("[data-story]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-story");
+      var title = btn.getAttribute("data-story-title") || "Cuento";
+      openStory(key, title);
+    });
+  });
+})();
+</script>
